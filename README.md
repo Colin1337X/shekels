@@ -122,3 +122,8 @@ The earlier transparent ledger remains in its original database and uses a separ
 Run `npm run test:pq` for the proof and wallet tests, `npm run test:client` for stream framing and storage adapter tests, and `ctest --test-dir pq-server/build/hardened --output-on-failure` for the C commitment-tree boundaries. After building C and WASM, run `npm run test:server`, `npm run test:witness`, `npm run test:independent`, and `npm run test:migration`. The Chaff browser suite accepts `CHAFF_TEST_SWIFT_ROOT` pointing at this workspace to exercise the complete shielded transfer flow with an independent checkpoint authority.
 
 For the depth-20 browser test, configure CMake with `-DSWIFT_BUILD_BOUNDARY_FIXTURE=ON` and build `swift-pq-boundary-fixture`. Run `npm run test:boundary`, then run the Chaff suite with `CHAFF_TEST_SWIFT_ROLLOVER=1` and `CHAFF_TEST_SWIFT_ROOT` pointing here. The test-only server and wallet start from a compact synthetic prefix at 1,048,575 commitments, then exercise genuine mint, spend and receipt verification across the boundary. The dedicated fixture build keeps the synthetic prefix out of the normal server and wallet.
+
+---
+support me:
+
+XMR: `84tKeiZnQmR5wyrL7DDnbTNmZcCQTDmrnjVjc9agtBeTAmHedC7B7beh3JtQb7vT1qbWtqjspUZfSc3LUDeXHShe4hSuddT`
