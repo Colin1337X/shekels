@@ -4,5 +4,33 @@
     "@noble/hashes": "^2.4.0",
     "@noble/post-quantum": "^0.7.1",
     "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "2.12.6",
+    "esbuild": "0.28.2"
+  },
+  "name": "swift-pq",
+  "version": "0.2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node scripts/start-pq.mjs",
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/preview.mjs",
+    "test": "node --test test/ledger.test.js",
+    "tauri": "tauri",
+    "start:legacy": "node main.js",
+    "build:legacy": "node scripts/build-legacy.mjs",
+    "issue:legacy": "node scripts/issue.js",
+    "test:pq": "cargo test --manifest-path pq/Cargo.toml --locked --release",
+    "test:client": "node --test test/pq-client.test.js",
+    "test:server": "node --test scripts/verify-pq.mjs",
+    "seed:local": "node scripts/seed-local.mjs",
+    "test:witness": "node --test scripts/verify-pq-witness.mjs",
+    "test:independent": "node --test scripts/verify-pq-independent.mjs",
+    "test:migration": "node --test scripts/verify-pq-migration.mjs",
+    "test:boundary": "node --test scripts/verify-pq-boundary.mjs"
   }
 }

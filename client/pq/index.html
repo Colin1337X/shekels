@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark">
+<title>SWIFT-PQ Wallet</title>
+<!-- STYLE -->
+</head>
+<body>
+<div class="shell">
+<header class="mast">
+  <div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>SWIFT<span class="brand-accent">/</span>PQ</span></div>
+  <div class="connection"><span id="connection-dot" aria-hidden="true"></span><span id="connection">Wallet locked</span></div>
+</header>
+<main>
+  <div class="intro">
+    <h1>Wallet</h1>
+    <p>Send and receive SHKL in a shielded ledger.</p>
+  </div>
+  <p id="bridge" class="notice" hidden></p>
+  <p id="status" role="status" aria-live="polite"></p>
+
+  <section id="access" class="panel access">
+    <h2>Open your wallet</h2>
+    <form id="unlock" hidden>
+      <label id="import-label">Encrypted wallet file<input id="import" type="file" accept=".json,application/json"></label>
+      <details id="paste-panel">
+        <summary>Paste an encrypted backup</summary>
+        <label>Encrypted backup text<textarea id="paste" rows="4" maxlength="12000" spellcheck="false"></textarea></label>
+      </details>
+      <label>Password<input name="password" type="password" autocomplete="current-password" required maxlength="1024"></label>
+      <div class="actions">
+        <button class="primary">Unlock wallet</button>
+        <button type="button" id="choose-file" class="quiet" hidden>Use another wallet</button>
+      </div>
+    </form>
+    <div id="start-actions" class="actions">
+      <button id="start-create" type="button" class="primary">Create wallet</button>
+      <button id="start-import" type="button">Restore backup</button>
+    </div>
+    <form id="create" hidden>
+      <label>Transfer server origin<input name="origin" type="url" required placeholder="https://swift.example"></label>
+      <label>Network trust pin<input id="network-pin" name="networkPin" type="text" required maxlength="136" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" placeholder="sw2pin:…"></label>
+      <label>New password<input name="password" type="password" autocomplete="new-password" minlength="12" maxlength="1024" required></label>
+      <label>Confirm password<input name="confirm" type="password" autocomplete="new-password" minlength="12" maxlength="1024" required></label>
+      <button class="primary">Create wallet</button>
+    </form>
+    <button type="button" class="quiet" id="back" hidden>Back</button>
+  </section>
+
+  <div id="account" hidden>
+    <div class="wallet-grid">
+      <div class="wallet-overview">
+        <section class="panel balance-card">
+          <h2>Available balance</h2>
+          <p class="balance"><span id="balance">—</span> <span class="currency">SHKL</span></p>
+          <p class="subtle" id="network"></p>
+          <div class="actions">
+            <button id="refresh" type="button">Sync ledger</button>
+            <button id="rebuild-cache" type="button" class="quiet" hidden>Rebuild ledger cache</button>
+            <button id="lock" type="button" class="quiet">Lock</button>
+          </div>
+        </section>
+        <section class="panel">
+          <h2>Receive</h2>
+          <label>Wallet address<input id="address" readonly spellcheck="false"></label>
+          <div class="actions">
+            <button type="button" id="copy-address">Copy address</button>
+            <button type="button" id="share" class="primary" hidden>Return address to Chaff</button>
+          </div>
+        </section>
+      </div>
+      <section class="panel" id="send-panel">
+        <h2>Send</h2>
+        <form id="transfer">
+          <label>Recipient address<input name="payee" required maxlength="2202" spellcheck="false" autocapitalize="off" autocomplete="off"></label>
+          <label>Amount in whole SHKL<input name="amount" inputmode="numeric" required pattern="[0-9]{1,10}" autocomplete="off" placeholder="0"></label>
+          <button id="review" class="primary">Review transfer</button>
+        </form>
+        <div id="review-panel" class="notice" hidden>
+          <p id="review-text"></p>
+          <div class="actions">
+            <button type="button" id="send" class="primary">Confirm transfer</button>
+            <button type="button" id="cancel">Cancel</button>
+          </div>
+        </div>
+        <div id="pending" class="notice" hidden>
+          <p id="pending-text"></p>
+          <div id="pending-list" class="actions"></div>
+          <button type="button" id="retry">Retry same transfer</button>
+        </div>
+        <div id="receipt" class="notice" hidden>
+          <label>Transfer receipt<input id="receipt-value" readonly></label>
+          <p>The recipient can confirm delivery by verifying this receipt in their wallet.</p>
+          <div class="actions">
+            <button type="button" id="copy-receipt">Copy receipt</button>
+            <button type="button" id="share-receipt" class="primary" hidden>Return receipt to Chaff</button>
+          </div>
+        </div>
+        <details id="combine-panel" hidden>
+          <summary>Combine notes</summary>
+          <p>Merge two spendable notes when a payment needs a larger note.</p>
+          <button type="button" id="combine">Review note consolidation</button>
+        </details>
+      </section>
+    </div>
+    <section class="panel">
+      <h2>Activity</h2>
+      <p id="receipt-check" class="notice" hidden></p>
+      <p id="empty">No activity yet.</p>
+      <ol id="activity"></ol>
+    </section>
+    <details class="panel backup" id="backup-panel">
+      <summary>Wallet backup</summary>
+      <p>Keep an encrypted backup and its password to restore this wallet on another device.</p>
+      <div class="actions"><button id="backup" type="button">Download backup</button><button id="copy-backup" type="button">Copy encrypted backup</button></div>
+      <label>Encrypted backup<textarea id="backup-text" rows="3" readonly spellcheck="false"></textarea></label>
+    </details>
+  </div>
+</main>
+</div>
+<!-- SCRIPT -->
+</body>
+</html>
