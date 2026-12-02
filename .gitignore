@@ -1,4 +1,11 @@
 *.env
-/node_modules
-package-lock.json
-package.json
+/node_modules/
+/dist/
+/src-tauri/target/
+*.db
+*.db-shm
+*.db-wal
+/src-tauri/gen/
+/pq/target/
+/pq-server/build/
+/dist-legacy/

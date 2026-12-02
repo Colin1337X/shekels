@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>SWIFT Wallet</title>
+<!-- STYLE -->
+</head>
+<body>
+<main>
+<header>
+  <p class="brand">SWIFT</p>
+  <h1>School scrip wallet</h1>
+  <p>Send and receive SCP. The ledger operator can see wallet addresses and amounts. Public receipts are encrypted.</p>
+</header>
+<p id="bridge" class="notice" hidden></p>
+<p id="status" role="status" aria-live="polite"></p>
+<section id="access">
+  <h2>Open a wallet</h2>
+  <form id="unlock">
+    <label id="import-label">Encrypted wallet file <input id="import" type="file" accept=".json,application/json"></label>
+    <details id="paste-panel">
+      <summary>Paste an encrypted backup</summary>
+      <label>Encrypted backup text <textarea id="paste" rows="4" maxlength="4096" spellcheck="false" autocomplete="off"></textarea></label>
+    </details>
+    <label>Password <input name="password" type="password" autocomplete="current-password" required maxlength="1024"></label>
+    <button>Unlock wallet</button>
+    <button type="button" id="choose-file" hidden>Use another wallet file</button>
+  </form>
+  <details id="create-panel">
+    <summary>Create a wallet</summary>
+    <form id="create">
+      <label>Transfer server origin <input name="origin" type="url" required placeholder="https://swift.school.example"></label>
+      <label>New password <input name="password" type="password" autocomplete="new-password" required minlength="12" maxlength="1024"></label>
+      <label>Confirm password <input name="confirm" type="password" autocomplete="new-password" required minlength="12" maxlength="1024"></label>
+      <button>Create wallet</button>
+    </form>
+  </details>
+</section>
+<div id="account" hidden>
+  <section class="balance-card">
+    <p class="eyeline">Balance</p>
+    <p class="balance" id="balance">— SCP</p>
+    <div class="actions">
+      <button id="refresh" type="button">Refresh</button>
+      <button id="lock" type="button">Lock</button>
+      <button id="backup" type="button">Download wallet backup</button>
+    </div>
+    <details id="backup-panel">
+      <summary>Show encrypted backup text</summary>
+      <label>Encrypted backup <textarea id="backup-text" rows="4" readonly spellcheck="false"></textarea></label>
+      <button id="copy-backup" type="button">Copy encrypted backup</button>
+    </details>
+    <p class="subtle" id="network"></p>
+  </section>
+  <section>
+    <h2>Receive SCP</h2>
+    <label>Wallet address <input id="address" readonly></label>
+    <div class="actions">
+      <button type="button" id="copy-address">Copy address</button>
+      <button type="button" id="share" hidden>Return address to Chaff</button>
+    </div>
+  </section>
+  <section id="send-panel">
+    <h2>Send SCP</h2>
+    <form id="transfer">
+      <label>Recipient address <input name="payee" required minlength="64" maxlength="64" spellcheck="false" autocapitalize="off" autocomplete="off"></label>
+      <label>Amount in whole SCP <input name="amount" inputmode="numeric" required pattern="[0-9]{1,10}" autocomplete="off"></label>
+      <button id="review">Review transfer</button>
+    </form>
+    <div id="review-panel" hidden>
+      <p id="review-text"></p>
+      <div class="actions">
+        <button type="button" id="send">Confirm transfer</button>
+        <button type="button" id="cancel">Cancel</button>
+      </div>
+    </div>
+    <div id="pending" class="notice" hidden>
+      <p id="pending-text"></p>
+      <button type="button" id="retry">Retry same transfer</button>
+    </div>
+    <div id="receipt" class="notice" hidden>
+      <label>Transfer receipt <input id="receipt-value" readonly></label>
+      <div class="actions">
+        <button type="button" id="copy-receipt">Copy receipt</button>
+        <button type="button" id="share-receipt" hidden>Return receipt to Chaff</button>
+      </div>
+    </div>
+  </section>
+  <section>
+    <h2>Activity</h2>
+    <p id="receipt-check" class="notice" hidden></p>
+    <p id="empty">No activity yet.</p>
+    <ol id="activity"></ol>
+    <button type="button" id="more" hidden>Load older entries</button>
+  </section>
+</div>
+</main>
+<!-- SCRIPT -->
+</body>
+</html>

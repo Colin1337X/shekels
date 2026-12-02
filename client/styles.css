@@ -1,0 +1,28 @@
+:root { color-scheme:light dark; font: 100%/1.55 system-ui,sans-serif; --paper:#f8f7f1; --card:#fff; --ink:#172723; --muted:#4d6058; --line:#d2ded6; --accent:#0b6154; --accent-ink:#fff; --notice:#e8f4ef; }
+@media(prefers-color-scheme:dark) { :root { --paper:#101b19; --card:#182823; --ink:#eef6f1; --muted:#b2c6bc; --line:#435850; --accent:#a6e7d1; --accent-ink:#102720; --notice:#233c33; } }
+* { box-sizing:border-box; }
+[hidden] { display:none!important; }
+body { margin:0; background:var(--paper); color:var(--ink); }
+main { max-width:52rem; margin:auto; padding:clamp(1rem,4vw,3rem); }
+header { margin-bottom:1.5rem; }
+.brand,.eyeline { color:var(--accent); font-weight:750; letter-spacing:.13em; text-transform:uppercase; }
+h1 { font-size:clamp(2.2rem,7vw,4rem); line-height:1.1; letter-spacing:-.045em; margin:.35rem 0 .8rem; }
+h2 { margin:0 0 .6rem; font-size:1.2rem; }
+p { margin:.35rem 0 .8rem; }
+header p,.subtle { color:var(--muted); }
+section { background:var(--card); border:1px solid var(--line); padding:clamp(1rem,3vw,1.5rem); border-radius:1rem; margin-bottom:1rem; }
+label { display:block; font-weight:650; margin:.6rem 0; }
+input,textarea { display:block; width:100%; margin:.2rem 0 .85rem; padding:.65rem; font:inherit; background:var(--paper); color:var(--ink); border:1px solid var(--line); border-radius:.45rem; }
+input[readonly], textarea[readonly], .subtle { overflow-wrap:anywhere; }
+button { font:inherit; font-weight:680; border:1px solid var(--accent); background:transparent; color:var(--accent); padding:.55rem .9rem; border-radius:.5rem; cursor:pointer; }
+form button:first-of-type,#send { color:var(--accent-ink); background:var(--accent); }
+button:disabled { opacity:.55; cursor:wait; }
+:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+details { margin-top:1rem; }
+summary { color:var(--accent); cursor:pointer; font-weight:680; }
+.balance { font-size:clamp(2rem,7vw,3.7rem); font-weight:730; margin:0 0 .5rem; line-height:1.2; }
+.actions { display:flex; flex-wrap:wrap; gap:.55rem; }
+.notice,#status:not(:empty) { padding:.75rem; margin:.75rem 0; border-radius:.55rem; background:var(--notice); overflow-wrap:anywhere; }
+ol { list-style:none; padding:0; }
+li { border-top:1px solid var(--line); padding:.7rem 0; }
+li span { display:block; color:var(--muted); overflow-wrap:anywhere; font-size:.88rem; }
